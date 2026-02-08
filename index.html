@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forym Mobile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">FM</div>
+          <div>
+            <h1>Forym Mobile</h1>
+            <p>Современный форум для Termux</p>
+          </div>
+        </div>
+        <button class="primary" id="new-topic">Новая тема</button>
+      </header>
+
+      <nav class="tabs" aria-label="Основные разделы">
+        <button class="tab active" data-tab="sections">Разделы</button>
+        <button class="tab" data-tab="topics">Темы</button>
+        <button class="tab" data-tab="posts">Лента</button>
+        <button class="tab" data-tab="admin">Управление</button>
+      </nav>
+
+      <main>
+        <section class="panel active" id="sections">
+          <div class="panel-header">
+            <h2>Разделы</h2>
+            <button class="ghost" id="add-section">Добавить раздел</button>
+          </div>
+          <div class="card-grid" id="sections-list"></div>
+        </section>
+
+        <section class="panel" id="topics">
+          <div class="panel-header">
+            <h2>Темы выбранного раздела</h2>
+            <div class="pill" id="active-section">Нет выбранного раздела</div>
+          </div>
+          <div class="list" id="topics-list"></div>
+        </section>
+
+        <section class="panel" id="posts">
+          <div class="panel-header">
+            <h2>Последние сообщения</h2>
+            <div class="pill" id="active-topic">Нет выбранной темы</div>
+          </div>
+          <div class="list" id="posts-list"></div>
+        </section>
+
+        <section class="panel" id="admin">
+          <div class="panel-header">
+            <h2>Управление разделами</h2>
+            <button class="ghost" id="reset-demo">Сбросить демо</button>
+          </div>
+          <div class="admin-grid">
+            <form class="card" id="section-form">
+              <h3>Создать раздел</h3>
+              <label>
+                Название
+                <input type="text" name="name" placeholder="Например: Android" required />
+              </label>
+              <label>
+                Описание
+                <textarea name="description" rows="3" placeholder="О чём этот раздел?"></textarea>
+              </label>
+              <button class="primary" type="submit">Создать</button>
+            </form>
+            <form class="card" id="topic-form">
+              <h3>Создать тему</h3>
+              <label>
+                Раздел
+                <select name="section" required></select>
+              </label>
+              <label>
+                Заголовок
+                <input type="text" name="title" placeholder="Заголовок темы" required />
+              </label>
+              <label>
+                Автор
+                <input type="text" name="author" placeholder="Никнейм" required />
+              </label>
+              <button class="primary" type="submit">Добавить</button>
+            </form>
+            <form class="card" id="post-form">
+              <h3>Добавить сообщение</h3>
+              <label>
+                Тема
+                <select name="topic" required></select>
+              </label>
+              <label>
+                Автор
+                <input type="text" name="author" placeholder="Никнейм" required />
+              </label>
+              <label>
+                Сообщение
+                <textarea name="message" rows="4" placeholder="Ваше сообщение" required></textarea>
+              </label>
+              <button class="primary" type="submit">Опубликовать</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="topic-modal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Новая тема</h3>
+          <button class="icon" id="close-modal">✕</button>
+        </div>
+        <form id="quick-topic-form">
+          <label>
+            Раздел
+            <select name="section" required></select>
+          </label>
+          <label>
+            Заголовок
+            <input type="text" name="title" required />
+          </label>
+          <label>
+            Автор
+            <input type="text" name="author" required />
+          </label>
+          <button class="primary" type="submit">Создать тему</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
